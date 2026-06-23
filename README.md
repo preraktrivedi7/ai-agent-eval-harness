@@ -75,3 +75,6 @@ The package uses a `src/` layout. Core behavior is intentionally small:
 - `eval_harness.model_clients.fake_client` produces deterministic local outputs.
 - `eval_harness.evaluators.deterministic` scores fact coverage and prohibited claims.
 - `eval_harness.runners.run_eval` wires the local MVP together.
+
+For a deeper project brief, architecture map, roadmap, and dated update log, see
+`PROJECT.md`.
