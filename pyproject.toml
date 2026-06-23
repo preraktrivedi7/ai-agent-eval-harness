@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-agent-eval-harness"
+version = "0.1.0"
+description = "A local-first harness for evaluating LLM behavior with golden datasets and deterministic scoring."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+  { name = "ai-agent-eval-harness contributors" }
+]
+dependencies = [
+  "pandas>=2.2,<3",
+  "pydantic>=2.7,<3",
+  "python-dotenv>=1.0,<2",
+  "streamlit>=1.36,<2"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2,<9",
+  "ruff>=0.5,<1"
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/eval_harness"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+src = ["app", "scripts", "src", "tests"]
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP"]
+
